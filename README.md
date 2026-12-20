@@ -21,7 +21,7 @@ I'm **Sree Harsha** — a data analyst in Winnipeg working with healthcare data 
 | World | Build | What It Does | Stack |
 | :--- | :--- | :--- | :--- |
 | **`1-1`** | **[`megh`](https://github.com/SH0013/megh)** | Serverless Android TV & Fire TV media client for Google Drive | `Kotlin` |
-| **`1-2`** | **[`cognitive-twin`](https://github.com/SH0013/cognitive-twin)** | Real-time webcam mental state monitor & GenAI cognitive feedback | `Python` |
+| **`1-2`** | **Hybrid Sync** | Aligns audio and subtitles across video edits, accounting for cuts and frame rate changes | `Python` · `FFmpeg` |
 | **`1-3`** | **[`Bandhu`](https://github.com/SH0013/Bandhu)** | Empathetic voice persona & companion built with Gemini + Google Cloud | `Python` |
 | **`1-4`** | **[`virtual-tryon-v1`](https://github.com/SH0013/virtual-tryon-v1)** | CatVTON diffusion virtual try-on pipeline with React UI & Flask API | `Python` |
 
