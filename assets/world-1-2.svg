@@ -7,47 +7,43 @@
 
   <style>
     @keyframes heroX {
-      0%   { transform: translateX(-60px); }
-      21%  { transform: translateX(284px); }
-      33%  { transform: translateX(284px); }
-      45%  { transform: translateX(452px); }
-      57%  { transform: translateX(452px); }
-      67%  { transform: translateX(548px); }
-      79%  { transform: translateX(548px); }
-      87%  { transform: translateX(696px); }
-      94%  { transform: translateX(790px); }
-      100% { transform: translateX(920px); }
+      0% { transform: translateX(-60px); }
+      23% { transform: translateX(257px); }
+      27% { transform: translateX(284px); }
+      31% { transform: translateX(311px); }
+      47% { transform: translateX(430px); }
+      51% { transform: translateX(452px); }
+      55% { transform: translateX(473px); }
+      69% { transform: translateX(527px); }
+      73% { transform: translateX(548px); }
+      77% { transform: translateX(569px); }
+      84% { transform: translateX(650px); }
+      100% { transform: translateX(906px); }
     }
 
+    /* The airborne sprite is three pixels shorter. Keep its feet on the baseline. */
     @keyframes heroY {
-      0%, 21%, 33%, 45%, 57%, 67%, 79%, 87%, 98%, 100% { transform: translateY(0px); }
-      26.5% { transform: translateY(-44px); }
-      50.5% { transform: translateY(-44px); }
-      72.5% { transform: translateY(-44px); }
-      92%   { transform: translateY(-84px); }
+      0%, 23%, 31%, 47%, 55%, 69%, 77%, 84%, 98%, 100% {
+        transform: translateY(0);
+        animation-timing-function: cubic-bezier(.333,.667,.667,1);
+      }
+      27%, 51%, 73% {
+        transform: translateY(-47px);
+        animation-timing-function: cubic-bezier(.333,0,.667,.333);
+      }
+      91% {
+        transform: translateY(-106px);
+        animation-timing-function: cubic-bezier(.333,0,.667,.333);
+      }
     }
 
     @keyframes showRun {
-      0%, 20.9% { opacity: 1; }
-      21%, 32.9% { opacity: 0; }
-      33%, 44.9% { opacity: 1; }
-      45%, 56.9% { opacity: 0; }
-      57%, 66.9% { opacity: 1; }
-      67%, 78.9% { opacity: 0; }
-      79%, 86.9% { opacity: 1; }
-      87%, 97.9% { opacity: 0; }
-      98%, 100% { opacity: 1; }
+      0%, 31%, 55%, 77%, 98%, 100% { opacity: 1; }
+      23%, 47%, 69%, 84% { opacity: 0; }
     }
     @keyframes showJump {
-      0%, 20.9% { opacity: 0; }
-      21%, 32.9% { opacity: 1; }
-      33%, 44.9% { opacity: 0; }
-      45%, 56.9% { opacity: 1; }
-      57%, 66.9% { opacity: 0; }
-      67%, 78.9% { opacity: 1; }
-      79%, 86.9% { opacity: 0; }
-      87%, 97.9% { opacity: 1; }
-      98%, 100% { opacity: 0; }
+      0%, 31%, 55%, 77%, 98%, 100% { opacity: 0; }
+      23%, 47%, 69%, 84% { opacity: 1; }
     }
 
     @keyframes strideA { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
@@ -62,7 +58,7 @@
 
     /* Block 1 -> Super Mushroom */
     @keyframes bonk1 {
-      0%, 26% { transform: translateY(0px); }
+      0%, 27% { transform: translateY(0px); }
       28.5%   { transform: translateY(-12px); }
       32%, 100% { transform: translateY(0px); }
     }
@@ -84,7 +80,7 @@
 
     /* Block 2 -> Spinning Gold Coin */
     @keyframes bonk2 {
-      0%, 50% { transform: translateY(0px); }
+      0%, 51% { transform: translateY(0px); }
       52.5%   { transform: translateY(-12px); }
       56%, 100% { transform: translateY(0px); }
     }
@@ -105,7 +101,7 @@
 
     /* Block 3 -> Super Star */
     @keyframes bonk3 {
-      0%, 72% { transform: translateY(0px); }
+      0%, 73% { transform: translateY(0px); }
       74.5%   { transform: translateY(-12px); }
       78%, 100% { transform: translateY(0px); }
     }
@@ -125,9 +121,9 @@
     }
 
     .hero-x { animation: heroX 10s linear infinite; }
-    .hero-y { animation: heroY 10s ease-in-out infinite; }
+    .hero-y { animation: heroY 10s linear infinite; }
     .run-wrap { animation: showRun 10s step-end infinite; }
-    .jump-wrap { animation: showJump 10s step-end infinite; }
+    .jump-wrap { transform: translateY(3px); animation: showJump 10s step-end infinite; }
     .stride-a { animation: strideA 0.28s step-end infinite; }
     .stride-b { animation: strideB 0.28s step-end infinite; }
 
@@ -148,6 +144,8 @@
     .pt3 { animation: popTxt3 10s ease-out infinite; }
 
     @media (prefers-reduced-motion: reduce) {
+      .hero-x { transform: translateX(172px); }
+      .jump-wrap, .stride-b, .mush, .coin, .star, .pt1, .pt2, .pt3 { opacity: 0; }
       .hero-x, .hero-y, .run-wrap, .jump-wrap, .stride-a, .stride-b, .qp,
       .b1, .q1, .mush, .pt1, .b2, .q2, .coin, .pt2, .b3, .q3, .star, .pt3 {
         animation: none;
